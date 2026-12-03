@@ -15,7 +15,7 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 - [x] Configurer la BDD dans `.env.local` (MySQL de WAMP, base `mtlbasket`)
 - [x] Lancer WAMP puis créer la base : `php bin/console doctrine:database:create`
 - [x] Lancer le serveur : `symfony serve` et voir la page d'accueil Symfony
-- [ ] Créer le dépôt GitHub et faire le premier push
+- [x] Créer le dépôt GitHub et faire le premier push (https://github.com/FBB-Fadel/Projet-symfony)
 - [ ] Ajouter la licence GPL (fichier `LICENSE`)
 
 > Notions : structure d'un projet Symfony (`src/`, `templates/`, `config/`), fichiers `.env`.
@@ -24,8 +24,12 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 - [x] Créer l'entité `User` avec `make:user` (email, mot de passe, rôles)
 - [x] Ajouter prénom et nom avec `make:entity User`
 - [x] Première migration : `make:migration` puis `doctrine:migrations:migrate`
-- [ ] Page `/login` ⭐ (`make:security:form-login`)
-- [ ] Page `/logout` ⭐
+- [x] Page `/login` ⭐ (`make:security:form-login`) — générée
+- [x] Page `/logout` ⭐
+- [x] Créer un premier admin (hash via `security:hash-password` + INSERT dans phpMyAdmin)
+- [x] Tester la connexion avec cet admin
+- [ ] Commenter `SecurityController.php` et `security.yaml` en français
+- [ ] Commit + push du login
 - [ ] Définir les 3 rôles : `ROLE_JOUEUR`, `ROLE_COACH`, `ROLE_ADMIN` (+ hiérarchie dans `security.yaml`)
 - [ ] Protéger les zones : `/admin` (admin), `/coach` (coach), `/joueur` (joueur)
 - [ ] Après connexion, envoyer chaque rôle vers son tableau de bord
@@ -41,15 +45,16 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 
 > Notions : héritage Twig (`extends`, `block`), `app.user`, `is_granted()`.
 
-## Étape 3 — Interface admin (CRUD) ⭐
-- [ ] Entité `Team` (nom, catégorie U13/U15/…/Senior, coach)
-- [ ] Entité `Competition` (nom, saison, date, lieu, catégorie)
-- [ ] CRUD des équipes (`make:crud Team`)
-- [ ] CRUD des compétitions
-- [ ] Gestion des utilisateurs : créer un joueur ou un coach, l'affecter à une équipe
+## Étape 3 — Interface admin (CRUD avec EasyAdmin) ⭐
+- [x] Installer EasyAdmin (`composer require easycorp/easyadmin-bundle`) + `make:admin:dashboard` → `/admin`
+- [ ] Protéger `/admin` : réservé à `ROLE_ADMIN`
+- [ ] CRUD des utilisateurs (`make:admin:crud` sur `User`) + hacher le mot de passe à la création
+- [ ] Entité `Team` (nom, catégorie U13/U15/…/Senior, coach) + son CRUD admin
+- [ ] Entité `Competition` (nom, saison, date, lieu, catégorie) + son CRUD admin
+- [ ] Affecter un joueur ou un coach à une équipe
 - [ ] Ajouter des contraintes de validation (`#[Assert\...]`)
 
-> Notions : relations ManyToOne et OneToMany, formulaires (FormType), `make:crud`, validation.
+> Notions : relations ManyToOne et OneToMany, CrudController EasyAdmin (`configureFields()`), validation.
 
 ## Étape 4 — Interface coach ⭐
 - [ ] Voir ses équipes et ses joueurs
