@@ -28,10 +28,13 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 - [x] Page `/logout` ⭐
 - [x] Créer un premier admin (hash via `security:hash-password` + INSERT dans phpMyAdmin)
 - [x] Tester la connexion avec cet admin
-- [ ] Commenter `SecurityController.php` et `security.yaml` en français
-- [ ] Commit + push du login
-- [ ] Définir les 3 rôles : `ROLE_JOUEUR`, `ROLE_COACH`, `ROLE_ADMIN` (+ hiérarchie dans `security.yaml`)
-- [ ] Protéger les zones : `/admin` (admin), `/coach` (coach), `/joueur` (joueur)
+- [x] Page de login au style EasyAdmin (`@EasyAdmin/page/login.html.twig`) + redirection vers `/admin`
+- [x] Commenter `SecurityController.php` en français
+- [x] Commenter `security.yaml` en français
+- [x] Commit + push du login
+- [x] Définir les 3 rôles : `ROLE_JOUEUR`, `ROLE_COACH`, `ROLE_ADMIN` (+ hiérarchie dans `security.yaml`)
+- [ ] Protéger les zones : `/admin` (admin), `/coach` (coach), `/joueur` (joueur) — config écrite, reste à tester
+- [ ] Commit + push de la protection
 - [ ] Après connexion, envoyer chaque rôle vers son tableau de bord
 - [ ] Fixtures : créer 1 admin, 1 coach et quelques joueurs de test
 
