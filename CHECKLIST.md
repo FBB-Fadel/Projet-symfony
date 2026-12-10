@@ -53,8 +53,9 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 - [x] Installer EasyAdmin (`composer require easycorp/easyadmin-bundle`) + `make:admin:dashboard` → `/admin`
 - [x] Protéger `/admin` : réservé à `ROLE_ADMIN` (testé avec un coach → 403 Accès refusé)
 - [x] CRUD des utilisateurs (`make:admin:crud` sur `User`) + hacher le mot de passe à la création (`plainPassword` + `persistEntity`/`updateEntity`)
-- [ ] Passer l'interface en français (`default_locale: fr`)
-- [ ] Entité `Team` (nom, catégorie U13/U15/…/Senior, coach) + son CRUD admin
+- [x] Passer l'interface en français (`default_locale: fr`)
+- [x] Entité `Team` (nom, catégorie U13/U15/…/Senior, coach en ManyToOne vers User) + migration (clé étrangère coach_id → user.id)
+- [ ] CRUD admin des équipes (`make:admin:crud Team`, liste des coachs filtrée)
 - [ ] Entité `Competition` (nom, saison, date, lieu, catégorie) + son CRUD admin
 - [ ] Affecter un joueur ou un coach à une équipe
 - [ ] Ajouter des contraintes de validation (`#[Assert\...]`)
