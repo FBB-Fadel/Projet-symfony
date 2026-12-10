@@ -13,10 +13,13 @@ use Symfony\Component\HttpFoundation\Response;                                  
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
 {
-    // Page d'accueil de l'admin (pour l'instant : la page par défaut d'EasyAdmin)
+    // Page d'accueil de l'admin : on redirige directement vers la liste des utilisateurs
+    // (la page par défaut d'EasyAdmin n'affiche pas le menu)
     public function index(): Response
     {
-        return parent::index(); // "parent::" = on appelle la méthode de la classe mère
+        // redirectToRoute() = envoie le navigateur vers une autre route
+        // 'admin_user_index' = la route de la LISTE des utilisateurs (admin + user + index)
+        return $this->redirectToRoute('admin_user_index');
     }
 
     // Réglages généraux du tableau de bord
@@ -34,6 +37,7 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('Gestion du club');                                // petit titre de section dans le menu
         yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fa fa-users'); // lien vers le CRUD des utilisateurs
+        yield MenuItem::linkTo(TeamCrudController::class, 'Équipes', 'fa fa-people-group'); // lien vers le CRUD des équipes
 
         yield MenuItem::section();                                                 // séparateur vide
         yield MenuItem::linkToLogout('Déconnexion', 'fa fa-sign-out');             // lien vers /logout

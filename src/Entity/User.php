@@ -160,4 +160,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+    // __toString() = méthode "magique" de PHP : appelée quand on veut afficher l'objet comme du texte
+    // EasyAdmin s'en sert pour afficher un User dans une liste déroulante ou dans un tableau
+    public function __toString(): string
+    {
+        return $this->firstName.' '.$this->lastName; // ex : "Sam Greg" (le "." colle les textes ensemble)
+    }
 }
