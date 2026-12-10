@@ -35,7 +35,7 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 - [x] Définir les 3 rôles : `ROLE_JOUEUR`, `ROLE_COACH`, `ROLE_ADMIN` (+ hiérarchie dans `security.yaml`)
 - [x] Protéger les zones : `/admin` (admin), `/coach` (coach), `/joueur` (joueur) — testé : `/admin` déconnecté → redirigé vers `/login`
 - [x] Commit + push de la protection
-- [ ] Passer les tables en InnoDB (config Doctrine + migration de conversion)
+- [x] Passer les tables en InnoDB (config Doctrine + migration de conversion)
 - [ ] Après connexion, envoyer chaque rôle vers son tableau de bord
 - [ ] Fixtures : créer 1 admin, 1 coach et quelques joueurs de test
 
@@ -51,8 +51,9 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 
 ## Étape 3 — Interface admin (CRUD avec EasyAdmin) ⭐
 - [x] Installer EasyAdmin (`composer require easycorp/easyadmin-bundle`) + `make:admin:dashboard` → `/admin`
-- [ ] Protéger `/admin` : réservé à `ROLE_ADMIN`
-- [ ] CRUD des utilisateurs (`make:admin:crud` sur `User`) + hacher le mot de passe à la création
+- [x] Protéger `/admin` : réservé à `ROLE_ADMIN` (testé avec un coach → 403 Accès refusé)
+- [x] CRUD des utilisateurs (`make:admin:crud` sur `User`) + hacher le mot de passe à la création (`plainPassword` + `persistEntity`/`updateEntity`)
+- [ ] Passer l'interface en français (`default_locale: fr`)
 - [ ] Entité `Team` (nom, catégorie U13/U15/…/Senior, coach) + son CRUD admin
 - [ ] Entité `Competition` (nom, saison, date, lieu, catégorie) + son CRUD admin
 - [ ] Affecter un joueur ou un coach à une équipe

@@ -37,6 +37,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 100)]
     private ?string $lastName = null;
 
+        // Mot de passe EN CLAIR tapé dans le formulaire de l'admin.
+    // ⚠️ Pas de #[ORM\Column] → cette propriété n'est JAMAIS enregistrée en base.
+    // Elle sert juste à transporter le mot de passe jusqu'au moment où on le hache.
+    private ?string $plainPassword = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -138,6 +143,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setLastName(string $lastName): static
     {
         $this->lastName = $lastName;
+
+        return $this;
+    }
+
+    // Getter : renvoie le mot de passe en clair (ou null s'il n'a pas été saisi)
+    public function getPlainPassword(): ?string
+    {
+        return $this->plainPassword;
+    }
+
+    // Setter : appelé par le formulaire quand on tape un mot de passe
+    public function setPlainPassword(?string $plainPassword): static
+    {
+        $this->plainPassword = $plainPassword;
 
         return $this;
     }
