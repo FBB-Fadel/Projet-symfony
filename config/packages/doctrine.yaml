@@ -8,6 +8,11 @@ doctrine:
 
         profiling_collect_backtrace: '%kernel.debug%'
         use_savepoints: true
+                # Options appliquées à toutes les tables que Doctrine crée
+        default_table_options:
+            engine: InnoDB              # moteur qui gère les clés étrangères et les transactions
+            charset: utf8mb4            # encodage complet (accents, emojis...)
+            collate: utf8mb4_unicode_ci # règles de tri et de comparaison du texte
     orm:
         auto_generate_proxy_classes: true
         enable_lazy_ghost_objects: true
