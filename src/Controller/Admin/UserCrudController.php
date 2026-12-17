@@ -13,6 +13,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;                            //
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;                          // champ texte simple
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;                  // type de champ HTML "mot de passe" (caractères masqués)
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;      // le service qui hache les mots de passe
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;     // champ pour une RELATION vers une autre entité
 
 // CRUD des utilisateurs : liste, création, modification, suppression
 class UserCrudController extends AbstractCrudController
@@ -58,7 +59,11 @@ class UserCrudController extends AbstractCrudController
             ])
             ->allowMultipleChoices()                        // plusieurs rôles possibles (c'est un tableau)
             ->renderExpanded()                              // cases à cocher au lieu d'une liste déroulante
-            ->renderAsBadges();                             // petites étiquettes colorées dans la liste
+            ->renderAsBadges(); 
+        
+        // L'équipe du joueur : liste déroulante des équipes (relation ManyToOne vers Team)
+        yield AssociationField::new('team', 'Équipe')
+            ->setRequired(false);                               // facultatif : un admin ou un coach n'a pas d'équipe                            // petites étiquettes colorées dans la liste
 
         // Le mot de passe : seulement dans les formulaires, jamais affiché dans la liste
         yield TextField::new('plainPassword', 'Mot de passe')

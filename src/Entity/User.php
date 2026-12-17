@@ -42,6 +42,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     // Elle sert juste à transporter le mot de passe jusqu'au moment où on le hache.
     private ?string $plainPassword = null;
 
+      // L'équipe du joueur = un objet Team
+    // ManyToOne = PLUSIEURS joueurs dans UNE équipe
+    // En base : Doctrine crée une colonne "team_id" dans la table user + une clé étrangère vers team.id
+    // inversedBy: 'players' = "l'autre côté de cette relation est la propriété $players de Team"
+    // Pas de "nullable: false" → peut être NULL (un admin ou un coach n'a pas d'équipe de joueur)
+    #[ORM\ManyToOne(inversedBy: 'players')]
+    private ?Team $team = null;
     public function getId(): ?int
     {
         return $this->id;
@@ -165,5 +172,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __toString(): string
     {
         return $this->firstName.' '.$this->lastName; // ex : "Sam Greg" (le "." colle les textes ensemble)
+    }
+
+    public function getTeam(): ?Team
+    {
+        return $this->team;
+    }
+
+    public function setTeam(?Team $team): static
+    {
+        $this->team = $team;
+
+        return $this;
     }
 }

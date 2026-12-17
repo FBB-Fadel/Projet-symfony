@@ -3,8 +3,10 @@
 // Dossier logique : src/Entity/
 namespace App\Entity;
 
-use App\Repository\TeamRepository;   // la classe qui sert à chercher des équipes en base
-use Doctrine\ORM\Mapping as ORM;     // les attributs #[ORM\...] ("as ORM" = alias plus court)
+use App\Repository\TeamRepository;                  // la classe qui sert à chercher des équipes en base
+use Doctrine\Common\Collections\ArrayCollection;    // une liste d'objets "concrète" (utilisée pour créer la liste vide)
+use Doctrine\Common\Collections\Collection;         // le "type" liste d'objets de Doctrine (pour $players)
+use Doctrine\ORM\Mapping as ORM;                    // les attributs #[ORM\...] ("as ORM" = alias plus court)
 
 // Cette classe est une entité → Doctrine la transforme en table "team"
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
@@ -30,6 +32,23 @@ class Team
     // Pas de "nullable: false" → la colonne accepte NULL (une équipe peut ne pas encore avoir de coach)
     #[ORM\ManyToOne]
     private ?User $coach = null;
+
+       // Les joueurs de l'équipe = une LISTE d'objets User
+    // OneToMany = UNE équipe a PLUSIEURS joueurs (c'est l'inverse du ManyToOne "team" dans User)
+    // mappedBy: 'team' = "le lien est stocké du côté User, dans sa propriété $team"
+    //   → aucune colonne n'est créée dans la table team ; la colonne team_id est dans la table user
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\OneToMany(targetEntity: User::class, mappedBy: 'team')]
+    private Collection $players;
+
+    // Le constructeur : appelé automatiquement à chaque "new Team()"
+    public function __construct()
+    {
+        // On démarre avec une liste de joueurs vide (sinon $players vaudrait null et getPlayers() planterait)
+        $this->players = new ArrayCollection();
+    }
 
     // --- Getters et setters ---
 
@@ -74,5 +93,41 @@ class Team
         $this->coach = $coach;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getPlayers(): Collection
+    {
+        return $this->players;
+    }
+
+    public function addPlayer(User $player): static
+    {
+        if (!$this->players->contains($player)) {
+            $this->players->add($player);
+            $player->setTeam($this);
+        }
+
+        return $this;
+    }
+
+    public function removePlayer(User $player): static
+    {
+        if ($this->players->removeElement($player)) {
+            // set the owning side to null (unless already changed)
+            if ($player->getTeam() === $this) {
+                $player->setTeam(null);
+            }
+        }
+
+        return $this;
+    }
+    
+    // Affichage d'une équipe sous forme de texte (dans les listes déroulantes d'EasyAdmin)
+    public function __toString(): string
+    {
+        return $this->name.' ('.$this->category.')'; // ex : "U17 Garçons (U17)"
     }
 }

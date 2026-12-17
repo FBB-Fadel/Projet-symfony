@@ -55,9 +55,10 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 - [x] CRUD des utilisateurs (`make:admin:crud` sur `User`) + hacher le mot de passe à la création (`plainPassword` + `persistEntity`/`updateEntity`)
 - [x] Passer l'interface en français (`default_locale: fr`)
 - [x] Entité `Team` (nom, catégorie U13/U15/…/Senior, coach en ManyToOne vers User) + migration (clé étrangère coach_id → user.id)
-- [ ] CRUD admin des équipes (`make:admin:crud Team`, liste des coachs filtrée)
+- [x] CRUD admin des équipes (`make:admin:crud Team`, liste des coachs filtrée)
 - [ ] Entité `Competition` (nom, saison, date, lieu, catégorie) + son CRUD admin
-- [ ] Affecter un joueur ou un coach à une équipe
+- [x] Relation joueur → équipe (`User.team` ManyToOne / `Team.players` OneToMany) + migration
+- [ ] Affecter un joueur à une équipe depuis l'admin (champ « Équipe ») — code écrit, reste à tester
 - [ ] Ajouter des contraintes de validation (`#[Assert\...]`)
 
 > Notions : relations ManyToOne et OneToMany, CrudController EasyAdmin (`configureFields()`), validation.
