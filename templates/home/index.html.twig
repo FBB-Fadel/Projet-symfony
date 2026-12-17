@@ -1,0 +1,20 @@
+{# Cette page HÉRITE de base.html.twig : elle récupère la navbar et ne remplit que les blocs #}
+{% extends 'base.html.twig' %}
+
+{# Titre de l'onglet #}
+{% block title %}Accueil - MTL Basket{% endblock %}
+
+{% block body %}
+    {# p-5 = grand espacement intérieur, rounded = coins arrondis, shadow-sm = petite ombre #}
+    <div class="p-5 bg-white rounded shadow-sm text-center">
+        <h1 class="display-5 fw-bold">Bienvenue au MTL Basket 🏀</h1>
+        <p class="lead">Suivi des entraînements, des compétitions et des objectifs des joueurs.</p>
+
+        {# Bouton différent selon qu'on est connecté ou non #}
+        {% if app.user %}
+            <p>Bonjour <strong>{{ app.user }}</strong> !</p>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn btn-primary btn-lg">Se connecter</a>
+        {% endif %}
+    </div>
+{% endblock %}

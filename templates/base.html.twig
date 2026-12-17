@@ -1,24 +1,77 @@
 <!DOCTYPE html>
-<html>
+{# lang="fr" : indique au navigateur (et aux lecteurs d'écran) que la page est en français #}
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+        {# Indispensable pour le responsive : la page prend la largeur réelle du téléphone #}
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {# Titre de l'onglet : chaque page peut le remplacer avec {% block title %} #}
+        <title>{% block title %}MTL Basket{% endblock %}</title>
+        {# Icône de l'onglet : un emoji ballon de basket #}
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🏀</text></svg>">
+
+        {% block stylesheets %}{% endblock %}
 
         {% block javascripts %}
+            {# Charge assets/app.js (qui charge Bootstrap + notre CSS) #}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
-    <body>
-        {% block body %}{% endblock %}
+    <body class="bg-light">  {# bg-light = fond gris très clair (classe Bootstrap) #}
+
+        {# ===== BARRE DE NAVIGATION ===== #}
+        {# navbar-expand-lg : menu déplié sur grand écran, replié en "hamburger" sur téléphone #}
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">  {# container = contenu centré avec des marges #}
+
+                {# Logo / nom du site → lien vers l'accueil #}
+                <a class="navbar-brand fw-bold" href="{{ path('app_home') }}">🏀 MTL Basket</a>
+
+                {# Bouton "hamburger" : visible seulement sur petit écran #}
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                {# Le contenu du menu (replié sur téléphone, id="menu" relié au bouton) #}
+                <div class="collapse navbar-collapse" id="menu">
+                    {# ms-auto = "margin-start auto" → pousse les liens à droite #}
+                    <ul class="navbar-nav ms-auto">
+
+                        {# app.user = l'utilisateur connecté (null si personne) #}
+                        {% if app.user %}
+
+                            {# is_granted = "a-t-il ce rôle ?" → lien admin seulement pour les admins #}
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ path('admin') }}">Administration</a>
+                                </li>
+                            {% endif %}
+
+                            {# Nom de la personne connectée (utilise le __toString() de User) #}
+                            <li class="nav-item">
+                                <span class="nav-link text-white">👤 {{ app.user }}</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                            </li>
+
+                        {% else %}
+                            {# Personne n'est connecté → lien vers la page de connexion #}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        {# ===== CONTENU DE LA PAGE ===== #}
+        {# Chaque page remplit ce bloc avec son propre contenu #}
+        <main class="container">
+            {% block body %}{% endblock %}
+        </main>
+
     </body>
 </html>

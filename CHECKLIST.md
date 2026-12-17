@@ -42,8 +42,8 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 > Notions : entité, ORM Doctrine, migration, hachage de mot de passe, firewall, rôles, `access_control`.
 
 ## Étape 2 — Mise en page
-- [ ] Ajouter Bootstrap dans `base.html.twig`
-- [ ] Barre de navigation qui change selon le rôle (`is_granted`)
+- [x] Ajouter Bootstrap (`importmap:require bootstrap`) + gabarit `base.html.twig` + page d'accueil `/`
+- [x] Barre de navigation qui change selon le rôle (`app.user`, `is_granted`)
 - [ ] Un tableau de bord vide par rôle (admin / coach / joueur)
 - [ ] Vérifier que c'est responsive (affichage mobile)
 

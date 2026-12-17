@@ -1,3 +1,7 @@
-body {
-    background-color: skyblue;
+/* Nos styles perso (on enlève le fond bleu ciel de base) */
+
+/* Le contenu ne touche pas la barre de navigation */
+main {
+    padding-top: 2rem;     /* 2rem = 2 x la taille du texte (≈ 32px) */
+    padding-bottom: 2rem;
 }
