@@ -59,7 +59,7 @@ Les items marqués ⭐ sont obligatoires pour la V1 (demandés par le sujet).
 - [x] Entité `Competition` (nom, saison, date, lieu, catégorie) + son CRUD admin
 - [x] Relation joueur → équipe (`User.team` ManyToOne / `Team.players` OneToMany) + migration
 - [x] Affecter un joueur à une équipe depuis l'admin (champ « Équipe ») — testé : Lucas Martin → U17 Garçons
-- [ ] Ajouter des contraintes de validation (`#[Assert\...]`)
+- [x] Ajouter des contraintes de validation (`#[Assert\...]` + `#[UniqueEntity]` sur l'email) — User, Team, Competition
 
 > Notions : relations ManyToOne et OneToMany, CrudController EasyAdmin (`configureFields()`), validation.
 

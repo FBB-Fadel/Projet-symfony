@@ -6,6 +6,7 @@ namespace App\Entity;
 use App\Repository\CompetitionRepository;  // la classe qui sert à chercher des compétitions en base
 use Doctrine\DBAL\Types\Types;             // la liste des types de colonnes Doctrine (DATE, TEXT, JSON...)
 use Doctrine\ORM\Mapping as ORM;           // les attributs #[ORM\...]
+use Symfony\Component\Validator\Constraints as Assert;  // les contraintes de validation #[Assert\...]
 
 // Cette classe est une entité → Doctrine la transforme en table "competition"
 #[ORM\Entity(repositoryClass: CompetitionRepository::class)]
@@ -19,23 +20,31 @@ class Competition
 
     // Nom de la compétition, ex : "Tournoi de Noël" → VARCHAR(150)
     #[ORM\Column(length: 150)]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
+    #[Assert\Length(max: 150, maxMessage: 'Le nom ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $name = null;
 
     // Saison sportive, ex : "2026-2027" → VARCHAR(9) (9 caractères pile)
     #[ORM\Column(length: 9)]
+    // Regex = "expression régulière" : ^ début, \d{4} = 4 chiffres, - un tiret, \d{4} = 4 chiffres, $ fin
+    #[Assert\Regex(pattern: '/^\d{4}-\d{4}$/', message: 'Format attendu : 2026-2027.')]
     private ?string $season = null;
 
     // Date de la compétition → colonne DATE en MySQL
     // \DateTimeImmutable = objet date de PHP qui ne peut pas être modifié par erreur
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotNull(message: 'La date est obligatoire.')]   // NotNull (et pas NotBlank) pour un objet
     private ?\DateTimeImmutable $date = null;
 
     // Lieu, ex : "Gymnase Jean Moulin" → VARCHAR(150)
     #[ORM\Column(length: 150)]
+    #[Assert\NotBlank(message: 'Le lieu est obligatoire.')]
+    #[Assert\Length(max: 150, maxMessage: 'Le lieu ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $location = null;
 
     // Catégorie d'âge concernée (U13 → Senior), comme pour les équipes → VARCHAR(20)
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: ['U13', 'U15', 'U17', 'U20', 'Senior'], message: 'Catégorie invalide.')]
     private ?string $category = null;
 
     public function getId(): ?int

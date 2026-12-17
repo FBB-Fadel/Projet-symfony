@@ -7,6 +7,7 @@ use App\Repository\TeamRepository;                  // la classe qui sert à che
 use Doctrine\Common\Collections\ArrayCollection;    // une liste d'objets "concrète" (utilisée pour créer la liste vide)
 use Doctrine\Common\Collections\Collection;         // le "type" liste d'objets de Doctrine (pour $players)
 use Doctrine\ORM\Mapping as ORM;                    // les attributs #[ORM\...] ("as ORM" = alias plus court)
+use Symfony\Component\Validator\Constraints as Assert; // les contraintes de validation #[Assert\...]
 
 // Cette classe est une entité → Doctrine la transforme en table "team"
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
@@ -20,10 +21,14 @@ class Team
 
     // Nom de l'équipe, ex : "U17 Garçons" → colonne VARCHAR(100) NOT NULL
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'Le nom de l\'équipe est obligatoire.')]
+    #[Assert\Length(max: 100, maxMessage: 'Le nom ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $name = null;
 
     // Catégorie d'âge : U13, U15, U17, U20 ou Senior → colonne VARCHAR(20) NOT NULL
     #[ORM\Column(length: 20)]
+    // Choice = la valeur DOIT faire partie de cette liste (protège même si quelqu'un trafique le formulaire)
+    #[Assert\Choice(choices: ['U13', 'U15', 'U17', 'U20', 'Senior'], message: 'Catégorie invalide.')]
     private ?string $category = null;
 
     // Le coach de l'équipe = un objet User
