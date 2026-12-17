@@ -38,6 +38,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::section('Gestion du club');                                // petit titre de section dans le menu
         yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fa fa-users'); // lien vers le CRUD des utilisateurs
         yield MenuItem::linkTo(TeamCrudController::class, 'Équipes', 'fa fa-people-group'); // lien vers le CRUD des équipes
+        yield MenuItem::linkTo(CompetitionCrudController::class, 'Compétitions', 'fa fa-trophy'); // lien vers le CRUD des compétitions
 
         yield MenuItem::section();                                                 // séparateur vide
         yield MenuItem::linkToLogout('Déconnexion', 'fa fa-sign-out');             // lien vers /logout
